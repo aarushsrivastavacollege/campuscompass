@@ -1,0 +1,108 @@
+make an app using google maps and related technologies "CampusCompass (working name)
+Core Goals
+
+Provide ultra-simple, picture-first walking guidance between 3–5 buildings per quarter.
+
+Keep Aarush safe via two geofences: (1) tour/campus boundary and (2) outer danger boundary (main roads).
+
+Automate class-to-class transitions with timed prompts and check-ins.
+
+Notify family if safety rules are broken or if Aarush is stationary too long after class.
+
+Primary Features (mapped to your requests)
+
+Two Boundaries (Geofencing)
+
+Tour/Campus Boundary (inner): gentle haptic + voice prompt if he drifts off the planned path.
+
+Outer Danger Boundary (main roads): loud verbal alert, auto-call/text Mom & Dad, and live location share.
+
+Locate Where Aarush Is Going
+
+Home screen shows “Now → Next” with large icons: current location, next building, ETA, and a single Start button.
+
+Option to press a “Where am I?” button for a simple spoken description (e.g., “You are near Library Walk; next is Mandler Hall, 4 minutes ahead”).
+
+Accessible Walking Map (Picture-First)
+
+Minimal text, large high-contrast arrows, and pictograms for buildings/landmarks.
+
+Step cards: one step per screen with big left/right/straight arrows, and optional photo of landmark.
+
+Voice guidance: “Walk straight to the Bear Statue. 120 meters.”
+
+Off-line cache of routes/building tiles.
+
+Provide Walking Map Based on Timetable
+
+Import quarter schedule (CSV or manual setup).
+
+App auto-generates door-to-door walking routes with leave-now reminders.
+
+Read Location Description Based on Tour Map
+
+At key waypoints, the app speaks: “Pass the fountain on your right; cross the small bridge; Mandler Hall ahead.”
+
+Class Arrival → Record Time + Next Alarm
+
+When entering the building geofence within the time window, automatically check-in (time-stamped).
+
+App sets a “Next Class” verbal alarm to start walking X minutes before next class.
+
+Boundary Violations
+
+Inner boundary: “You’re off route. Turn left toward Geisel Library.” (arrow + vibration)
+
+Outer danger boundary: “Stop. Turn back.” + auto call/text to Mom & Dad with live pin.
+
+Post-Class Stationary Rule
+
+If Aarush remains within the class building area >10 minutes after class end, buzz + speak:
+“Class is over. Time to go to [Next Building]. Tap Start.”
+If ignored for 2 minutes, notify Mom & Dad.
+
+Caregiver Companion (Dashboard)
+
+Web or in-app caregiver view: live location, battery status, last check-in, next class ETA, alerts, and route progress.
+
+One-tap “Call Aarush” and “Send Simple Message” (appears as large card with TTS).
+
+Accessibility & Interaction Design
+
+Large tap targets, high contrast, no clutter.
+
+Three screens total:
+
+Now/Next (Start / Where am I?)
+
+Route Step (one step per screen, arrow + picture + meter count + voice)
+
+Arrived (auto check-in, big ✓, and “Next Class” countdown)
+
+Always-visible Panic/Help button (long-press to avoid accidental taps).
+
+Haptics for turns and boundary warnings.
+
+No map pinch/zoom by default—only Next and Repeat instruction buttons.
+
+Airplane-simple Settings: pick 3–5 buildings; set alarms; set guardians.
+
+Safety Logic (high level)
+
+Geofences:
+
+Building geofence: 60–120 m radius.
+
+Inner route corridor: path polyline with ±30 m buffer.
+
+Outer danger ring: custom polygon along major roads/campus perimeter.
+
+Triggers:
+
+Enter building geofence within schedule window → check-in.
+
+Off-route > 45 m for > 20 s → reroute + voice prompt.
+
+Cross outer boundary → verbal STOP + auto call/text family + live share.
+
+Post-class idle > 10 min → buzz + prompt; >12 min → notify family."
